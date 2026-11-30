@@ -1,0 +1,40 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:recommended"
+    ],
+    "ignoreDeps": [
+        "com.mojang:minecraft"
+    ],
+    "labels": [
+        "dependencies"
+    ],
+    "lockFileMaintenance": {
+        "enabled": true
+    },
+    "packageRules": [
+        {
+            "description": "Demo datapacks are pinned by Modrinth version ID, which Renovate can't compare with version numbers",
+            "matchPackageNames": [
+                "maven.modrinth:*"
+            ],
+            "enabled": false
+        },
+        {
+            "description": "Chunky has to match the chunkyPlugin Modrinth version ID, so it is updated by hand",
+            "matchPackageNames": [
+                "org.popcraft:chunky-common"
+            ],
+            "enabled": false
+        },
+        {
+            "description": "Correct version handling for Paper",
+            "matchPackageNames": [
+                "io.papermc.paper:dev-bundle"
+            ],
+            "versioning": "regex:^(?<compatibility>.+)\\.build\\.(?<minor>\\d+)(?:-[a-z]+)?$"
+        }
+    ],
+    "semanticCommitType": "build",
+    "commitMessagePrefix": "chore(deps): "
+}

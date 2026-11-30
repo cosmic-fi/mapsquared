@@ -1,0 +1,95 @@
+[plugins]
+run-paper = { id = "xyz.jpenilla.run-paper", version = "3.1.0" }
+hangar-publish = { id = "io.papermc.hangar-publish-plugin", version = "0.1.4" }
+resource-factory-bukkit = { id = "xyz.jpenilla.resource-factory-bukkit-convention", version.ref = "resource-factory" }
+
+[versions]
+minecraft = "26.3"
+checkerQual = "3.55.1"
+cloud = "2.1.0"
+cloudMinecraft = "2.0.1"
+cloudProcessors = "1.0.0-rc.1"
+configurate = "4.2.0"
+adventure = "5.2.0"
+examination = "1.3.0"
+option = "1.1.0"
+paperApi = "1.20.2-R0.1-SNAPSHOT"
+paper = "26.3.build.253-stable"
+bStats = "3.2.1"
+guice = "7.0.0"
+neoform = "26.3-1"
+htmlSanitizer = "20240325.1"
+resource-factory = "1.4.0"
+junit = "6.1.3"
+chunky = "1.5.3"
+# Modrinth version ID of Chunky 1.5.3 for Paper
+chunkyPlugin = "MdY6JATr"
+
+# buildSrc
+indra = "4.1.0"
+shadow = "9.6.1"
+mod-publish-plugin = "2.2.1"
+mdg = "2.0.148"
+paperweight = "2.0.0-beta.24"
+cloud-build-logic = "0.0.23"
+
+[libraries]
+guice = { group = "com.google.inject", name = "guice", version.ref = "guice" }
+guiceAssistedInject = { group = "com.google.inject.extensions", name = "guice-assistedinject", version.ref = "guice" }
+
+adventureBom = { group = "net.kyori", name = "adventure-bom", version.ref = "adventure" }
+adventureApi = { group = "net.kyori", name = "adventure-api" }
+adventureTextSerializerPlain = { group = "net.kyori", name = "adventure-text-serializer-plain" }
+adventureTextSerializerGson = { group = "net.kyori", name = "adventure-text-serializer-gson" }
+adventureTextSerializerJson = { group = "net.kyori", name = "adventure-text-serializer-json" }
+miniMessage = { group = "net.kyori", name = "adventure-text-minimessage" }
+adventureKey = { group = "net.kyori", name = "adventure-key" }
+examinationApi = { group = "net.kyori", name = "examination-api", version.ref = "examination" }
+examinationString = { group = "net.kyori", name = "examination-string", version.ref = "examination" }
+option = { group = "net.kyori", name = "option", version.ref = "option" }
+
+cloudBom = { module = "org.incendo:cloud-bom", version.ref = "cloud" }
+cloudCore = { group = "org.incendo", name = "cloud-core", version.ref = "cloud" }
+cloudProcessorsBom = { module = "org.incendo:cloud-processors-bom", version.ref = "cloudProcessors" }
+cloudProcessorsCommon = { group = "org.incendo", name = "cloud-processors-common", version.ref = "cloudProcessors" }
+cloudConfirmation = { group = "org.incendo", name = "cloud-processors-confirmation", version.ref = "cloudProcessors" }
+cloudMinecraftBom = { module = "org.incendo:cloud-minecraft-bom", version.ref = "cloudMinecraft" }
+cloudBrigadier = { group = "org.incendo", name = "cloud-brigadier", version.ref = "cloudMinecraft" }
+cloudMinecraftExtras = { group = "org.incendo", name = "cloud-minecraft-extras", version.ref = "cloudMinecraft" }
+cloudPaper = { group = "org.incendo", name = "cloud-paper", version.ref = "cloudMinecraft" }
+configurateBom = { group = "org.spongepowered", name = "configurate-bom", version.ref = "configurate" }
+configurateCore = { group = "org.spongepowered", name = "configurate-core" }
+configurateYaml = { group = "org.spongepowered", name = "configurate-yaml" }
+
+bStatsBukkit = { group = "org.bstats", name = "bstats-bukkit", version.ref = "bStats" }
+
+checkerQual = { group = "org.checkerframework", name = "checker-qual", version.ref = "checkerQual" }
+junitBom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junitJupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junitLauncher = { module = "org.junit.platform:junit-platform-launcher" }
+paperApi = { module = "io.papermc.paper:paper-api", version.ref = "paperApi" }
+
+undertow = { group = "io.undertow", name = "undertow-core", version = "2.4.4.Final" }
+
+chunkyApi = { group = "org.popcraft", name = "chunky-common", version.ref = "chunky" }
+# Demo datapacks, pinned by Modrinth version ID
+demoTerralith = { group = "maven.modrinth", name = "terralith", version = "fqnsIp6d" } # 2.6.5+26.3
+demoTerratonic = { group = "maven.modrinth", name = "terratonic", version = "RUBbKGx8" } # 3.0.31
+demoIncendium = { group = "maven.modrinth", name = "incendium", version = "1phtTdhj" } # 5.5.4+26.3
+demoNullscape = { group = "maven.modrinth", name = "nullscape", version = "BJjbILcf" } # 2.0.1+26.3
+
+htmlSanitizer = { group = "com.googlecode.owasp-java-html-sanitizer", name = "owasp-java-html-sanitizer", version.ref = "htmlSanitizer" }
+htmlSanitizerJ8 = { group = "com.googlecode.owasp-java-html-sanitizer", name = "java8-shim", version.ref = "htmlSanitizer" }
+htmlSanitizerJ10 = { group = "com.googlecode.owasp-java-html-sanitizer", name = "java10-shim", version.ref = "htmlSanitizer" }
+
+zPaperDevBundle = { group = "io.papermc.paper", name = "dev-bundle", version.ref = "paper" }
+
+# buildSrc
+indraCommon = { group = "net.kyori", name = "indra-common", version.ref = "indra" }
+shadow = { group = "com.gradleup.shadow", name = "shadow-gradle-plugin", version.ref = "shadow" }
+mod-publish-plugin = { module = "me.modmuss50:mod-publish-plugin", version.ref = "mod-publish-plugin" }
+mdg = { module = "net.neoforged:moddev-gradle", version.ref = "mdg" }
+paperweightUserdev = { group = "io.papermc.paperweight", name = "paperweight-userdev", version.ref = "paperweight" }
+cloud-build-logic = { module = "org.incendo:cloud-build-logic", version.ref = "cloud-build-logic" }
+
+[bundles]
