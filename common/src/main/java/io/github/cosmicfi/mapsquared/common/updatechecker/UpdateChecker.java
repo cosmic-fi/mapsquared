@@ -13,7 +13,7 @@ import io.github.cosmicfi.mapsquared.common.util.MapSquaredJarAccess;
 
 @DefaultQualifier(NonNull.class)
 public record UpdateChecker(Logger logger) {
-    private static final String GITHUB_REPO = "cosmic-fi/forgemap";
+    private static final String GITHUB_REPO = "cosmic-fi/mapsquared";
     private static final String MODRINTH_PROJECT = "mapsquared";
     static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(10);
     static final int MAX_RESPONSE_SIZE = 2 * 1024 * 1024;
@@ -51,6 +51,6 @@ public record UpdateChecker(Logger logger) {
     }
 
     static String userAgent(final String currentVersion) {
-        return "mapsquared/%s (https://github.com/cosmic-fi/forgemap)".formatted(currentVersion);
+        return "mapsquared/%s (https://github.com/cosmic-fi/mapsquared)".formatted(currentVersion);
     }
 }

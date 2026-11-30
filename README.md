@@ -1,7 +1,7 @@
 # MapSquared
 
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Build](https://img.shields.io/github/actions/workflow/status/cosmic-fi/forgemap/build.yml?branch=master)](https://github.com/cosmic-fi/forgemap/actions)
+[![Build](https://img.shields.io/github/actions/workflow/status/cosmic-fi/mapsquared/build.yml?branch=main)](https://github.com/cosmic-fi/mapsquared/actions)
 
 MapSquared is a live, browser-based world map for Minecraft servers. It renders a clear top-down map and displays live player locations, making it easier for players and server staff to explore the world.
 
@@ -16,7 +16,7 @@ MapSquared is a live, browser-based world map for Minecraft servers. It renders 
 
 ## Install
 
-1. Download the MapSquared plugin jar from the [GitHub Releases](https://github.com/cosmic-fi/forgemap/releases) page.
+1. Download the MapSquared plugin jar from the [GitHub Releases](https://github.com/cosmic-fi/mapsquared/releases) page.
 2. Stop your server and place the jar in the server's `plugins` directory.
 3. Start the server. MapSquared creates its data in `plugins/MapSquared`.
 4. Open the map using the web address configured in `config.yml` (by default, `http://localhost:8080`).
@@ -68,6 +68,6 @@ MapSquared is distributed under the MIT license. The web map uses [Leaflet](http
 
 ## Links
 
-- [Source code](https://github.com/cosmic-fi/forgemap)
-- [Issues and bug reports](https://github.com/cosmic-fi/forgemap/issues)
-- [Releases](https://github.com/cosmic-fi/forgemap/releases)
+- [Source code](https://github.com/cosmic-fi/mapsquared)
+- [Issues and bug reports](https://github.com/cosmic-fi/mapsquared/issues)
+- [Releases](https://github.com/cosmic-fi/mapsquared/releases)

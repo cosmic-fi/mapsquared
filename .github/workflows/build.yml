@@ -51,7 +51,7 @@ jobs:
           PUBLISH_API="$(awk -F= '/^publishApi=/ { print $2; }' gradle.properties)"
           echo "PUBLISH_API=${PUBLISH_API:-true}" >> "$GITHUB_ENV"
       - name: "publish snapshot to sonatype snapshots"
-        if: "${{ env.STATUS != 'release' && github.event_name == 'push' && github.ref == 'refs/heads/master' }}"
+        if: "${{ env.STATUS != 'release' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}"
         run: ./gradlew publishAllPublicationsToSonatypeSnapshots
         env:
           ORG_GRADLE_PROJECT_sonatypeUsername: "${{ secrets.SONATYPE_USERNAME }}"

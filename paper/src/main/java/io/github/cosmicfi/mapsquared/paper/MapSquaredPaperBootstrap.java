@@ -22,15 +22,15 @@ import io.github.cosmicfi.mapsquared.paper.world.PaperWorldManager;
 @DefaultQualifier(NonNull.class)
 public final class MapSquaredPaperBootstrap extends JavaPlugin {
     private static final String[] BANNER = {
-        "  __  __             ____                                  _",
-        " |  \\/  | __ _ _ __ / ___| _ __   _   _  ___ _ __ ___  __| |",
-        " | |\\/| |/ _` | '_ \\\\___ \\| '_ \\ | | | |/ _ \\ '__/ _ \\/ _` |",
-        " | |  | | (_| | |_) |___) | | | || |_| |  __/ | |  __/ (_| |",
-        " |_|  |_|\\__,_| .__/|____/|_| |_|\\__,_|\\___|_|  \\___|\\__,_|",
-        "              |_|",
+        "███╗   ███╗ █████╗ ██████╗ ███████╗ ██████╗ ██╗   ██╗ █████╗ ██████╗ ███████╗██████╗",
+        "████╗ ████║██╔══██╗██╔══██╗██╔════╝██╔═══██╗██║   ██║██╔══██╗██╔══██╗██╔════╝██╔══██╗",
+        "██╔████╔██║███████║██████╔╝███████╗██║   ██║██║   ██║███████║██████╔╝█████╗  ██║  ██║",
+        "██║╚██╔╝██║██╔══██║██╔═══╝ ╚════██║██║▄▄ ██║██║   ██║██╔══██║██╔══██╗██╔══╝  ██║  ██║",
+        "██║ ╚═╝ ██║██║  ██║██║     ███████║╚██████╔╝╚██████╔╝██║  ██║██║  ██║███████╗██████╔╝",
+        "╚═╝     ╚═╝╚═╝  ╚═╝╚═╝     ╚══════╝ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═════╝"
     };
     private static final String PAPER_DOWNLOADS_URL = "https://papermc.io/downloads";
-    private static final String MAPSQUARED_RELEASES_URL = "https://github.com/cosmic-fi/forgemap/releases";
+    private static final String MAPSQUARED_RELEASES_URL = "https://github.com/cosmic-fi/mapsquared/releases";
     private static final String TARGET_MINECRAFT_VERSION = Objects.requireNonNull(
         Objects.requireNonNull(
             MapSquaredJarAccess.manifest(MapSquaredPaperBootstrap.class),
@@ -79,7 +79,7 @@ public final class MapSquaredPaperBootstrap extends JavaPlugin {
         for (final String line : BANNER) {
             this.getLogger().info(line);
         }
-        this.getLogger().info("  Paper plugin | Live Minecraft world map");
+        this.getLogger().info("  By cosmic-fi | Live Minecraft map viewer | v" + this.getPluginMeta().getVersion());
     }
 
     @Override

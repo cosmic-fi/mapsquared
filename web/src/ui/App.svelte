@@ -400,7 +400,7 @@
                 <a href="https://github.com/Leaflet/Leaflet" target="_blank" rel="noreferrer">Leaflet</a>.
             </p>
             <p class="about-license">MapSquared is distributed under the MIT license.</p>
-            <a class="about-source-link" href="https://github.com/cosmic-fi/forgemap" target="_blank" rel="noreferrer">
+            <a class="about-source-link" href="https://github.com/cosmic-fi/mapsquared" target="_blank" rel="noreferrer">
                 {@html iconMarkup("link", 15)}
                 <span>View source on GitHub</span>
             </a>

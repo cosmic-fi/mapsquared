@@ -107,12 +107,13 @@ public final class MapSquaredCommon {
         this.stop();
 
         this.configManager.reload();
+        this.directories.init();
         this.playerManager.reload();
 
         this.start();
 
         final Component success = Messages.PLUGIN_RELOADED.withPlaceholders(
-            Components.placeholder("name", "mapsquared"),
+            Components.placeholder("name", "MapSquared"),
             Components.placeholder("version", this.platform.version())
         );
         audience.sendMessage(success);
