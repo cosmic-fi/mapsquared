@@ -100,10 +100,11 @@ class MapSquaredMap {
                 this.layerControl.init();
 
                 this.staticMode = json.static || false;
-                this.title = (json.ui.title || "MapSquared")
-                    .replace(/\s*[-|:]\s*\{world\}\s*$/i, "")
-                    .replace(/\{world\}/gi, "")
-                    .trim() || "MapSquared";
+                this.title =
+                    (json.ui.title || "MapSquared")
+                        .replace(/\s*[-|:]\s*\{world\}\s*$/i, "")
+                        .replace(/\{world\}/gi, "")
+                        .trim() || "MapSquared";
                 this.theme = json.ui.theme;
                 const previewTheme = import.meta.env.DEV ? this.getUrlParam("preview_theme", null) : null;
                 this.applyTheme(previewTheme ?? this.theme);

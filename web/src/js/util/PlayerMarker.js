@@ -28,8 +28,7 @@ function addPlayerMarkerHoverStacking(marker, tooltip = null) {
     let tooltipElement = null;
     let markerElement = null;
 
-    const isHovered = () => markerElement?.matches(":hover") === true ||
-        tooltipElement?.matches(":hover") === true;
+    const isHovered = () => markerElement?.matches(":hover") === true || tooltipElement?.matches(":hover") === true;
 
     const raise = () => {
         if (leaveTimer != null) {

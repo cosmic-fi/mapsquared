@@ -91,7 +91,9 @@
     place-items: center;
     background: var(--color-canvas);
     color: var(--color-text);
-    transition: opacity 0.28s ease, visibility 0.28s ease;
+    transition:
+        opacity 0.28s ease,
+        visibility 0.28s ease;
 }
 
 .app-preloader.is-ready {

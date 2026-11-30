@@ -233,9 +233,7 @@ class World {
             if (preview.label) {
                 polygon.bindTooltip(preview.label);
             }
-            polygon
-                .bindPopup(preview.popup, { className: "mapsquared-claim-popup" })
-                .addTo(layer);
+            polygon.bindPopup(preview.popup, { className: "mapsquared-claim-popup" }).addTo(layer);
             this.markerLayers.set(layer.id, layer);
             S.layerControl.addOverlay(preview.name, layer, true);
         }
