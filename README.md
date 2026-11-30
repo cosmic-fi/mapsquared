@@ -68,6 +68,5 @@ MapSquared is distributed under the MIT license. The web map uses [Leaflet](http
 
 ## Links
 
-- [Source code](https://github.com/cosmic-fi/mapsquared)
 - [Issues and bug reports](https://github.com/cosmic-fi/mapsquared/issues)
 - [Releases](https://github.com/cosmic-fi/mapsquared/releases)
