@@ -1,4 +1,4 @@
-# MapSquared
+<img width="1932" height="628" alt="banner" src="https://github.com/user-attachments/assets/ec4a23b2-ec65-47cc-bc34-78d735af4cc6" />
 
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/cosmic-fi/mapsquared/build.yml?branch=main)](https://github.com/cosmic-fi/mapsquared/actions)
