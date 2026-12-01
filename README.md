@@ -40,6 +40,28 @@ settings:
 
 The title is shown in the map header and browser tab; the current world name is appended to the browser-tab title. Theme presets are `minecraft`, `ocean`, `ember`, `midnight`, `lavender`, and `cherry`.
 
+## Commands
+
+The default command is `/mapsquared`, with `/map` as an alias. The main label and aliases can be changed under `settings.commands` in `config.yml`.
+
+| Command | Description | Permission |
+| --- | --- | --- |
+| `/mapsquared help [query]` | Show available commands or help for a command. | `mapsquared.command.help` |
+| `/mapsquared reload` | Reload the plugin and its configuration. | `mapsquared.command.reload` |
+| `/mapsquared link` | Get a link to the map; players get a link for their current location. | `mapsquared.command.link` |
+| `/mapsquared fullrender [world]` | Start a full render for a map world. | `mapsquared.command.fullrender` |
+| `/mapsquared radiusrender <world> <radius> [center]` | Render a radius around the given center (defaults to `0,0`). | `mapsquared.command.radiusrender` |
+| `/mapsquared pauserender [world]` | Pause or resume rendering for a map world. | `mapsquared.command.pauserender` |
+| `/mapsquared cancelrender [world]` | Cancel the current render for a map world. | `mapsquared.command.cancelrender` |
+| `/mapsquared resetmap <world>` | Clear the map tiles for a world. Requires confirmation. | `mapsquared.command.resetmap` |
+| `/mapsquared progresslogging [toggle\|rate <seconds>]` | Show or configure render progress logging. | `mapsquared.command.progresslogging` |
+| `/mapsquared hide [player]` | Hide yourself or another player from the map. | `mapsquared.command.hide`; others: `mapsquared.command.hide.others` |
+| `/mapsquared show [player]` | Show yourself or another player on the map. | `mapsquared.command.show`; others: `mapsquared.command.show.others` |
+| `/mapsquared confirm` | Confirm a pending command, such as a map reset. | None |
+
+When a command requires confirmation, run `/mapsquared confirm` within 15 seconds. Console users must specify a player for `hide` and `show`.
+Grant the listed permission nodes to the appropriate users or groups with your permissions plugin.
+
 ## Build from source
 
 Requirements:
