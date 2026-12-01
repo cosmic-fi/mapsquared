@@ -14,6 +14,10 @@ MapSquared is a live, browser-based world map for Minecraft servers. It renders 
 - Configurable web-map title and six built-in themes: `minecraft`, `ocean`, `ember`, `midnight`, `lavender`, and `cherry`.
 - Paper and Folia support.
 
+## Supported Minecraft versions
+
+Release builds target Paper and Folia 26.1.2, 26.2, and 26.3. Each version is built against its matching Paper bundle and requires Java 25 or later.
+
 ## Install
 
 1. Download the MapSquared plugin jar from the [GitHub Releases](https://github.com/cosmic-fi/mapsquared/releases) page.

@@ -5,7 +5,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -15,12 +14,14 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.framework.qual.DefaultQualifier;
 
 @DefaultQualifier(NonNull.class)
-public interface ChunkSnapshot extends LevelHeightAccessor, BiomeResolver {
+public interface ChunkSnapshot extends LevelHeightAccessor {
     BlockState getBlockState(BlockPos pos);
 
     FluidState getFluidState(BlockPos pos);
 
     int getHeight(Heightmap.Types type, int x, int z);
+
+    Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ);
 
     DimensionType dimensionType();
 

@@ -8,10 +8,12 @@ group = rootProject.group
 version = rootProject.version
 description = rootProject.description
 
+val javaTargetVersion = providers.gradleProperty("javaTargetVersion").map(String::toInt).getOrElse(25)
+
 indra {
   javaVersions {
-    minimumToolchain(25)
-    target(25)
+    minimumToolchain(javaTargetVersion)
+    target(javaTargetVersion)
   }
 }
 

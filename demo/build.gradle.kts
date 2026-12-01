@@ -24,8 +24,11 @@ val mapsquaredPlugin = configurations.register("mapsquaredPlugin") {
   isTransitive = false
 }
 
+val minecraftVersion = providers.gradleProperty("minecraftVersion").orElse(libs.versions.minecraft)
+val paperVersion = providers.gradleProperty("paperVersion").orElse(libs.versions.paper)
+
 dependencies {
-  paperweight.paperDevBundle(libs.versions.paper)
+  paperweight.paperDevBundle(paperVersion.get())
   compileOnly(projects.mapsquaredCommon)
   compileOnly(libs.chunkyApi)
   compileOnly(libs.checkerQual)
@@ -40,7 +43,7 @@ paperweight {
 bukkitPluginYaml {
   name = "mapsquared-demo"
   main = "io.github.cosmicfi.mapsquared.demo.MapSquaredDemo"
-  apiVersion = libs.versions.minecraft
+  apiVersion = minecraftVersion.get()
   depend = listOf("mapsquared", "Chunky")
 }
 
@@ -166,7 +169,7 @@ val renderTasks = demoServers.map { server ->
   }
 
   fun RunServer.configureDemoServer(mode: String) {
-    minecraftVersion(libs.versions.minecraft.get())
+    minecraftVersion(minecraftVersion.get())
     runDirectory(serverDir.get().asFile)
     pluginJars(mapsquaredPlugin)
     pluginJars(tasks.jar.flatMap { it.archiveFile })

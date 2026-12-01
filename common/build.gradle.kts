@@ -3,10 +3,22 @@ plugins {
   id("net.neoforged.moddev")
 }
 
+val minecraftVersion = providers.gradleProperty("minecraftVersion").orElse(libs.versions.minecraft).get()
+val biomeResolverCompat = when {
+  minecraftVersion.startsWith("26.1.") -> "26.1"
+  minecraftVersion.startsWith("26.2") -> "26.2"
+  minecraftVersion.startsWith("26.3") -> "26.3"
+  else -> error("Unsupported Minecraft version: $minecraftVersion")
+}
+
+sourceSets.main {
+  java.srcDir("src/compat/$biomeResolverCompat/java")
+}
+
 // ModDev supplies Mojang-mapped Minecraft classes for shared code; this is not a NeoForge runtime module.
 neoForge {
   enable {
-    neoFormVersion = libs.versions.neoform.get()
+    neoFormVersion = providers.gradleProperty("neoformVersion").orElse(libs.versions.neoform).get()
   }
   accessTransformers.from(layout.projectDirectory.file("src/main/resources/mapsquared-common-at.cfg"))
   addModdingDependenciesTo(sourceSets.test.get())

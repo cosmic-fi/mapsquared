@@ -4,8 +4,8 @@ import java.util.Map;
 import java.util.concurrent.CancellationException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.BiomeManager;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StainedGlassBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,14 +40,14 @@ public final class ChunkScanner {
         final BlockColors blockColors,
         final BiomeColorTables biomeColorTables,
         final BiomeManager biomeManager,
-        final BiomeResolver fallbackBiomes,
+        final ServerLevel level,
         final ScanSettings settings,
         final RenderControl control
     ) {
         this.blockColors = blockColors;
         this.settings = settings;
         this.control = control;
-        this.biomes = settings.biomes() ? new BiomeColorSampler(biomeColorTables, biomeManager, fallbackBiomes, settings.biomeBlend(), this.biomeSnapshots) : null;
+        this.biomes = settings.biomes() ? new BiomeColorSampler(biomeColorTables, biomeManager, level, settings.biomeBlend(), this.biomeSnapshots) : null;
     }
 
     public void scan(final RenderPlan.ChunkWork work, final Map<ChunkCoordinate, @Nullable ChunkSnapshot> snapshots, final RegionImage image) {

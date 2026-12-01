@@ -10,7 +10,8 @@ plugins {
   alias(libs.plugins.resource.factory.bukkit)
 }
 
-val minecraftVersion = libs.versions.minecraft
+val minecraftVersion = providers.gradleProperty("minecraftVersion").orElse(libs.versions.minecraft)
+val paperVersion = providers.gradleProperty("paperVersion").orElse(libs.versions.paper)
 val plainMinecraftVersion = minecraftVersion.get()
   .split("[.-]".toRegex())
   .mapNotNull { s -> s.toIntOrNull() }
@@ -33,7 +34,7 @@ repositories {
 }
 
 dependencies {
-  paperweight.paperDevBundle(libs.versions.paper)
+  paperweight.paperDevBundle(paperVersion.get())
 
   compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.21") { isTransitive = false }
   compileOnly("com.sk89q.worldguard:worldguard-core:7.0.21") { isTransitive = false }

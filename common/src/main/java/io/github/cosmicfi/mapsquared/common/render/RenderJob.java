@@ -83,7 +83,7 @@ public final class RenderJob {
             world.blockColors(),
             world.biomeColorTables(),
             world.serverLevel().getBiomeManager(),
-            world.serverLevel()::getUncachedNoiseBiome,
+            world.serverLevel(),
             this.settings,
             this.control
         ));

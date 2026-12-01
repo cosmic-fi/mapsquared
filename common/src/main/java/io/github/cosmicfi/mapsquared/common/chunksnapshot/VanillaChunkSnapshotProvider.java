@@ -10,7 +10,6 @@ import ca.spottedleaf.moonrise.patches.chunk_system.scheduling.NewChunkHolder;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ThreadFactory;
-import java.util.function.BiConsumer;
 import java.util.function.Function;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ChunkHolder;
@@ -283,8 +282,7 @@ record VanillaChunkSnapshotProvider(ServerLevel level, boolean moonrise, Section
             x,
             z,
             MoonriseRegionFileIO.RegionFileType.CHUNK_DATA,
-            // The data is only read (and copied before any upgrade), so skip Moonrise's defensive copy.
-            (BiConsumer<CompoundTag, Throwable> & MoonriseRegionFileIO.NoCopyNBTData) (tag, error) -> {
+            (tag, error) -> {
                 if (error != null) {
                     data.completeExceptionally(error);
                 } else {

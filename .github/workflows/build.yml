@@ -12,11 +12,22 @@ on:
         type: string
 jobs:
   build:
-    permissions:
-      contents: write
     # Only run on PRs if the source branch is on someone else's repo
     if: ${{ github.event_name != 'pull_request' || github.repository != github.event.pull_request.head.repo.full_name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft-version: "26.1.2"
+            paper-version: "26.1.2.build.74-stable"
+            neoform-version: "26.1.2-1"
+          - minecraft-version: "26.2"
+            paper-version: "26.2.build.135-stable"
+            neoform-version: "26.2-2"
+          - minecraft-version: "26.3"
+            paper-version: "26.3.build.272-stable"
+            neoform-version: "26.3-1"
     steps:
       - name: "checkout git repository"
         uses: actions/checkout@v7
@@ -46,21 +57,40 @@ jobs:
           key: ${{ runner.os }}-project-local-gradle-caches-${{ hashFiles('**/libs.versions.toml', '**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-project-local-gradle-caches-
-      - name: "execute gradle build"
-        run: ./gradlew build
+      - name: "build Paper release artifact"
+        run: ./gradlew :mapsquared-paper:copyJar -PminecraftVersion="${{ matrix.minecraft-version }}" -PpaperVersion="${{ matrix.paper-version }}" -PneoformVersion="${{ matrix.neoform-version }}"
+      - name: "test common module"
+        if: ${{ matrix.minecraft-version == '26.3' }}
+        run: ./gradlew :mapsquared-common:test -PminecraftVersion="${{ matrix.minecraft-version }}" -PpaperVersion="${{ matrix.paper-version }}" -PneoformVersion="${{ matrix.neoform-version }}"
       - name: "upload artifacts"
         uses: actions/upload-artifact@v7
         with:
-          name: artifacts
+          name: artifacts-mc${{ matrix.minecraft-version }}
           path: "build/libs/*.jar"
+  publish-release:
+    if: "${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') }}"
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: "checkout git repository"
+        uses: actions/checkout@v7
+        with:
+          ref: "${{ inputs.tag || github.ref }}"
+      - name: "download versioned jars"
+        uses: actions/download-artifact@v4
+        with:
+          pattern: artifacts-mc*
+          path: release-assets
+          merge-multiple: true
       - name: "attach jars to github release"
-        if: "${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') }}"
         run: |
           TAG="$RELEASE_TAG"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" build/libs/*.jar --clobber
+            gh release upload "$TAG" release-assets/*.jar --clobber
           else
-            gh release create "$TAG" build/libs/*.jar --draft --title "MapSquared $TAG" --generate-notes --verify-tag
+            gh release create "$TAG" release-assets/*.jar --draft --title "MapSquared $TAG" --generate-notes --verify-tag
           fi
         env:
           GH_TOKEN: "${{ github.token }}"
