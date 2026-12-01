@@ -2,10 +2,14 @@ name: Build
 on:
   push:
     branches: "**"
-    tags-ignore: [ "**" ]
+    tags: [ "*" ]
   pull_request:
-  release:
-    types: [ released ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing Git tag to build and attach to its GitHub Release"
+        required: true
+        type: string
 jobs:
   build:
     permissions:
@@ -16,6 +20,8 @@ jobs:
     steps:
       - name: "checkout git repository"
         uses: actions/checkout@v7
+        with:
+          ref: "${{ inputs.tag || github.ref }}"
       - name: "setup bun"
         uses: oven-sh/setup-bun@v2
       - name: "install bun dependencies"
@@ -48,7 +54,14 @@ jobs:
           name: artifacts
           path: "build/libs/*.jar"
       - name: "attach jars to github release"
-        if: "${{ github.event_name == 'release' }}"
-        run: gh release upload "${{ github.event.release.tag_name }}" build/libs/*.jar --clobber
+        if: "${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') }}"
+        run: |
+          TAG="$RELEASE_TAG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" build/libs/*.jar --clobber
+          else
+            gh release create "$TAG" build/libs/*.jar --draft --title "MapSquared $TAG" --generate-notes --verify-tag
+          fi
         env:
           GH_TOKEN: "${{ github.token }}"
+          RELEASE_TAG: "${{ inputs.tag || github.ref_name }}"
